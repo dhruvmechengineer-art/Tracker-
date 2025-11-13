@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProTrack - Project &amp; Task Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "status-critical": "#D0021B",
+              "status-high": "#F5A623",
+              "status-medium": "#F8E71C",
+              "status-low": "#4A90E2",
+              "status-done": "#7ED321",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#333] dark:text-gray-200">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-64 flex-col bg-white dark:bg-[#111722] p-4 border-r border-gray-200 dark:border-[#232f48]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3 py-2">
+<span class="material-symbols-outlined text-primary text-3xl">data_usage</span>
+<h1 class="text-gray-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">ProTrack</h1>
+</div>
+</div>
+<nav class="mt-8 flex flex-1 flex-col justify-between">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 dark:bg-[#232f48] px-3 py-2 text-primary dark:text-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-[#92a4c9] hover:bg-gray-100 dark:hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-medium leading-normal">All Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-[#92a4c9] hover:bg-gray-100 dark:hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">warning</span>
+<p class="text-sm font-medium leading-normal">Risks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-[#92a4c9] hover:bg-gray-100 dark:hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">bar_chart_4_bars</span>
+<p class="text-sm font-medium leading-normal">KPIs</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-[#92a4c9] hover:bg-gray-100 dark:hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">file_upload</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</nav>
+</aside>
+<div class="flex flex-1 flex-col overflow-y-auto">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-[#232f48] bg-white dark:bg-[#111722] px-6 py-3 sticky top-0 z-10">
+<div class="flex flex-1 items-center gap-8">
+<h2 class="text-gray-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] min-w-72">Project &amp; Task Overview</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">New Project/Task</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-transparent text-gray-600 dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-gray-100 dark:hover:bg-[#232f48]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2x6WCcvgULbcUmVGQ-7Oc5yZQwPBCHvdzg1wKbJ0exCwfBOn_UOJV8RYn1aNPT-E0ZlNfqZ8Nv931rsDnELp6X0Qje__LTg2sX_m9-6YmjRPLEViwFGaCM__eZHzngY5oypic4tPVIGT_QnWqQUT45GgHEeToDs5Uw-VeTZKTZ7lTcNFGCWpDvAyMobRLUYq-b6zpJLRn2rfIlBStbT_DkNGxmVfgc75CVuYODEkTRryhsY7PZHVKnAJJcFiea2r366WSC3K0mGc");'></div>
+</div>
+</header>
+<main class="flex-1 p-6">
+<div class="mb-6 bg-white dark:bg-[#111722] rounded-lg border border-gray-200 dark:border-[#232f48]">
+<div class="flex flex-col gap-4 p-4">
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
+<span class="material-symbols-outlined text-gray-500 dark:text-[#92a4c9] text-2xl">search</span>
+</div>
+<input class="w-full h-14 rounded-xl border-2 border-gray-300 dark:border-[#232f48] bg-background-light dark:bg-[#1A2233] pl-14 pr-4 text-lg text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-[#92a4c9] focus:border-primary focus:ring-primary" placeholder="Search projects, tasks, keywords..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#232f48] px-4 border border-transparent hover:border-gray-300 dark:hover:border-primary/50">
+<span class="material-symbols-outlined text-gray-500 dark:text-white text-base">filter_list</span>
+<p class="text-gray-700 dark:text-white text-sm font-medium leading-normal">Filter</p>
+</button>
+<div class="h-6 w-px bg-gray-200 dark:bg-[#232f48]"></div>
+<p class="text-sm text-gray-500 dark:text-gray-400">Quick Filters:</p>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 px-4 border border-primary/50">
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">My Tasks</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#232f48] px-4 border border-transparent hover:border-gray-300 dark:hover:border-primary/50">
+<p class="text-gray-700 dark:text-white text-sm font-medium leading-normal">Due This Week</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#232f48] px-4 border border-transparent hover:border-gray-300 dark:hover:border-primary/50">
+<p class="text-gray-700 dark:text-white text-sm font-medium leading-normal">Critical Priority</p>
+</button>
+<div class="flex-grow"></div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary/10 dark:bg-[#232f48] text-primary dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-4">
+<span class="material-symbols-outlined text-base">view_kanban</span>
+<span class="truncate">Kanban View</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-gray-100 dark:bg-[#232f48] text-gray-700 dark:text-white gap-2 text-sm font-medium leading-normal min-w-0 px-4 border border-transparent hover:border-gray-300 dark:hover:border-primary/50">
+<span class="material-symbols-outlined text-base">ios_share</span>
+<span class="truncate">Export to CSV</span>
+</button>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-[#232f48] p-4">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="priority">Priority</label>
+<div class="space-y-2">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="p-critical" type="checkbox" value="critical"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="p-critical">Critical</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="p-high" type="checkbox" value="high"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="p-high">High</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="p-medium" type="checkbox" value="medium"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="p-medium">Medium</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="p-low" type="checkbox" value="low"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="p-low">Low</label>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="status">Status</label>
+<div class="space-y-2">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="s-progress" type="checkbox" value="in-progress"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="s-progress">In Progress</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="s-completed" type="checkbox" value="completed"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="s-completed">Completed</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="s-hold" type="checkbox" value="on-hold"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="s-hold">On Hold</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800" id="s-blocked" type="checkbox" value="blocked"/>
+<label class="ml-2 text-sm text-gray-600 dark:text-gray-400" for="s-blocked">Blocked</label>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="owner">Assigned Owner</label>
+<select class="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary dark:bg-[#1A2233] dark:border-[#232f48] dark:text-white sm:text-sm" id="owner">
+<option>Select owner</option>
+<option>Sarah Lee</option>
+<option>Mark Chen</option>
+<option>Emily Carter</option>
+<option>David Kim</option>
+<option>Jessica Rodriguez</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="area">Area</label>
+<select class="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary dark:bg-[#1A2233] dark:border-[#232f48] dark:text-white sm:text-sm" id="area">
+<option>Select area</option>
+<option>Phoenix Project</option>
+<option>Orion Initiative</option>
+<option>Internal Ops</option>
+<option>Infrastructure</option>
+</select>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-200 dark:border-[#232f48] flex justify-end gap-2">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-[#232f48] px-4 text-gray-700 dark:text-white text-sm font-medium leading-normal border border-transparent hover:border-gray-300 dark:hover:border-primary/50">Clear Filters</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Apply Filters</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto bg-white dark:bg-[#111722] rounded-lg border border-gray-200 dark:border-[#232f48]">
+<table class="w-full text-left text-sm">
+<thead class="bg-gray-50 dark:bg-[#1A2233] text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+<tr>
+<th class="p-4 w-4" scope="col">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-6 py-3" scope="col">Task / Project Name</th>
+<th class="px-6 py-3" scope="col">Project</th>
+<th class="px-6 py-3" scope="col">Priority</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3" scope="col">Owner(s)</th>
+<th class="px-6 py-3" scope="col">Due Date</th>
+<th class="px-6 py-3 min-w-[200px]" scope="col">Progress</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-[#232f48]">
+<tr class="hover:bg-gray-50 dark:hover:bg-primary/5">
+<td class="p-4 w-4">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Develop new user onboarding flow</td>
+<td class="px-6 py-4">Phoenix Project</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-critical text-base">flag</span>
+<span class="font-medium text-status-critical">Critical</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300">In Progress</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of Sarah Lee" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFYmifnB_eaJhzx83dV55YhvAXKN_ce6ojEAQE31VAPbw8pkCuQw5pvbkHUB4e54PyqsLdto9JumvXynD3H-PQu8osVceEHVeXH_yAAg5QNxKcTykdqHe3l5q0BRqK8_hgPtWK32aj9BpbulYotiv2Er8xbHP3FtC1HqOmICnna50Q8Y9gSGO52ZheZelf-jdsM76oP-E1FqnT8gOUSSNpV7Bf_f9JwASnbvIrcLmQmTzjlrPwNyIKd5cONyGpyLFyxpITe58CUsQ');"></div>
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of Mark Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwsfsVZGQCHxrWEPs0qToNAPlhSmFmJhtsDuoqKrLBfrZ2MrizdcHCf9xwjpoZWIC0HxY1j0lvPi4QxVXEvozUcG13r852p6VBiV_GeBw0kQgc5RZ53sV9opF8z6xp15TmDPVw6-Pk1-e8xhQAu3vuDlQFSAowip19fTo2zyaFzcxwcd9ABnOVU_shcFstDMCGIppPcKP_UBp8WKrgyGxOrKWJxcIL_RDTAxoqdvWt_O_hClIurxjyltew65dI23zCR5_6fvyU6sY');"></div>
+</div>
+</td>
+<td class="px-6 py-4">2024-08-15</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-xs font-medium">45%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-primary/5">
+<td class="p-4 w-4">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">API Integration for Payment Gateway</td>
+<td class="px-6 py-4">Phoenix Project</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-high text-base">flag</span>
+<span class="font-medium text-status-high">High</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-status-done/20 px-2.5 py-0.5 text-xs font-medium text-status-done dark:text-status-done/90">Done</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of Emily Carter" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU30W_CKFG59KCQDZj3cfhXRMi_4VjNfP24XVwu5PKzMrkcaHkMo-Exz-AFcUcA8xnuV-vvHPKy9ce0aK2_KNwR9zmkasgiPrsTaavXC9YtG7Q9xyfW04qxBrh-4d2ZcBqWhmcRARXtRAzlMoQjTamDLEFSD0patBI8dXZvKU4XRWttgZPFqBfEy_iDiZ7icmv0-z127gqf84AMt4Ty1iPeQC2Yv6zuIwGbnoYe9zBSBchAH2ymBN54yVVqJ6fQZQI0DmsIRidPMg');"></div>
+</div>
+</td>
+<td class="px-6 py-4">2024-07-30</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+<div class="bg-status-done h-2 rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-xs font-medium">100%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-primary/5">
+<td class="p-4 w-4">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Q3 Marketing Campaign Launch</td>
+<td class="px-6 py-4">Orion Initiative</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-high text-base">flag</span>
+<span class="font-medium text-status-high">High</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800 dark:bg-red-900 dark:text-red-300">Blocked</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of David Kim" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAE1p0tdoisqZoluV5E2n1Qn8EVqeqgb9E3qbZIzZED_XTVi8yYNczoaxr8uVpJaDdYLGIULfZ6KScHRyUS8q0Ta908TbbWskMzAwBvM6_lql1NZCzQwgnBn1l9wGdstYLcNVHNqzLO-67WtdoMC5pv2b3-wUIPint4eHGUbxkw012jVlVONqmHKhORaqOvZtmW48WTIAcsWAH59VJGWzSAoGRi_S1c4AGQkT0aDPCRKv1vPOt2jtYoECVdvyqKe6-ddaggnKDgVvs');"></div>
+</div>
+</td>
+<td class="px-6 py-4">2024-09-01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+<div class="bg-primary h-2 rounded-full" style="width: 70%"></div>
+</div>
+<span class="text-xs font-medium">70%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-primary/5">
+<td class="p-4 w-4">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Update Customer Support Docs</td>
+<td class="px-6 py-4">Internal Ops</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-medium text-base">flag</span>
+<span class="font-medium text-status-medium">Medium</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-gray-700 dark:text-gray-300">To Do</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of Jessica Rodriguez" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKxLFpnq9FeAv0GGAMZg-wewb3olD2lmUhORy9TvXsCIZtz5ifNoJjsuq7gWnaYjgqug7mq50IbACu2rrS4OTFOT-RNV7tZEYtx6uOCnkPkCQK-iWlloGWALjNiccilH107fTvLWY138xlrKamqW_WbnvYhqwTB-JTTRJX5vJ2IYsIK0oA0RAtYq_BzA-igx1_86E8HlVGyVsrtiyMtgc4YpdfeTl1LzOsnzSixtMq5CwOODqTMdWjY9MRkZ6wi9DFAY1kflLIbB0');"></div>
+</div>
+</td>
+<td class="px-6 py-4">2024-08-25</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+<div class="bg-primary h-2 rounded-full" style="width: 0%"></div>
+</div>
+<span class="text-xs font-medium">0%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-primary/5">
+<td class="p-4 w-4">
+<input class="h-4 w-4 rounded border-gray-300 bg-gray-100 text-primary focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 dark:focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Server Migration to AWS</td>
+<td class="px-6 py-4">Infrastructure</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-low text-base">flag</span>
+<span class="font-medium text-status-low">Low</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300">In Progress</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800 bg-center bg-no-repeat bg-cover" data-alt="Avatar of Mark Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPDqpLKnty5QzP-KHQVAZFJNokU1tQERdexJ4gKd4Eb9O17McY6Dusz5fwuo36a8rdEHgkdZQzSbUqMO-jdmAjdCreiPZEOT0XpNmSXYfL782xIWEGr3SY9gvHWaKlKtaAXQ2assSRtsBL1mMsH2_jcgdZu-fQjHYq-HisSqgoi641aEO32ZJpEWfkDqmZQEWpscGxj6PqFn25JJMCznYABcvVKWmCutvhc4UjsLpg-0bZ878GF8WT_5e5HOq4OOS6rlWZQSfA72A');"></div>
+</div>
+</td>
+<td class="px-6 py-4">2024-10-01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+<div class="bg-primary h-2 rounded-full" style="width: 20%"></div>
+</div>
+<span class="text-xs font-medium">20%</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</body></html>
